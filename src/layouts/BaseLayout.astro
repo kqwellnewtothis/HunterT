@@ -1,7 +1,7 @@
 ---
 import '../styles/tokens.css';
 import '../styles/foldables.css';
-import { APPS, AQUASCAPES, MARKETING_CAMPAIGNS, PROFILE } from '../data/portfolio';
+import { BASE_URL, CAMPAIGNS, IDENTITY, PRESS_FEATURES } from '../data/portfolio';
 
 export interface Props {
   title?: string;
@@ -9,80 +9,82 @@ export interface Props {
 }
 
 const {
-  title = `${PROFILE.name} — Rimless Studio & Field Dossier`,
-  description = `${PROFILE.headline} ${PROFILE.education} portfolio across functional apps, aquascaping, photo/videography, and B2B digital marketing.`,
+  title = `${IDENTITY.name} — Full-Funnel B2B & B2C Digital Marketer & Creative Technologist`,
+  description = `${IDENTITY.hook} ${IDENTITY.education.institution} ${IDENTITY.education.degree} (${IDENTITY.education.gpa}, ${IDENTITY.education.awards.join(', ')}).`,
 } = Astro.props;
 
-const rawBase = import.meta.env.BASE_URL || '/';
-const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
-const faviconHref = `${base}favicon.svg`;
-const canonicalUrl = Astro.site ? new URL(base, Astro.site).toString() : undefined;
+const faviconHref = `${BASE_URL}favicon.svg`;
+const canonicalUrl = Astro.site ? new URL(BASE_URL, Astro.site).toString() : undefined;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Person',
-      name: PROFILE.name,
-      url: canonicalUrl ?? PROFILE.linkedinUrl,
-      email: `mailto:${PROFILE.email}`,
-      jobTitle: 'B2B Marketing, Commercial Finance & Multidisciplinary Designer',
+      name: IDENTITY.name,
+      url: canonicalUrl ?? IDENTITY.linkedinUrl,
+      email: `mailto:${IDENTITY.email}`,
+      jobTitle: IDENTITY.positioningTitle,
+      description: IDENTITY.hook,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: IDENTITY.location,
+        addressCountry: 'SG',
+      },
       alumniOf: {
         '@type': 'CollegeOrUniversity',
-        name: 'SIM-RMIT University',
+        name: IDENTITY.education.institution,
       },
-      sameAs: [PROFILE.instagramUrl, PROFILE.linkedinUrl],
+      award: IDENTITY.education.awards,
+      sameAs: [IDENTITY.linkedinUrl],
       knowsAbout: [
-        'B2B Marketing',
-        'Commercial Finance',
-        'TypeScript Web Utilities',
-        'Rimless Aquascaping',
-        'Aviation & Street Photography',
-        'Brand Emblem Design',
+        'B2B Demand Generation',
+        'B2C Social & Vertical Video',
+        'Salesforce Pardot',
+        'Commercial Finance & Synergix ERP',
+        'F&B Outbound Business Development',
+        'Creative Technology & Frontend Engineering',
       ],
     },
-    {
-      '@type': 'ItemList',
-      name: 'Rimless Studio & Field Dossier Works',
-      itemListElement: [
-        ...APPS.map((item, idx) => ({
-          '@type': 'ListItem',
-          position: idx + 1,
-          name: item.title,
-          description: item.summary,
-        })),
-        ...AQUASCAPES.map((item, idx) => ({
-          '@type': 'ListItem',
-          position: APPS.length + idx + 1,
-          name: item.name,
-          description: item.notes,
-        })),
-        ...MARKETING_CAMPAIGNS.map((item, idx) => ({
-          '@type': 'ListItem',
-          position: APPS.length + AQUASCAPES.length + idx + 1,
-          name: item.title,
-          description: item.strategy.kpiSummary,
-        })),
-      ],
-    },
+    ...CAMPAIGNS.map((camp) => ({
+      '@type': 'CreativeWork',
+      name: `${camp.company} — ${camp.role}`,
+      headline: `${camp.headlineMetric}: ${camp.slateCaption}`,
+      about: camp.commercial.outcome,
+      author: {
+        '@type': 'Person',
+        name: IDENTITY.name,
+      },
+      temporalCoverage: camp.period,
+    })),
+    ...PRESS_FEATURES.map((press) => ({
+      '@type': 'CreativeWork',
+      name: `${press.outlet} — ${press.role}`,
+      description: press.note,
+      contributor: {
+        '@type': 'Person',
+        name: IDENTITY.name,
+      },
+      datePublished: press.date,
+    })),
   ],
 };
 ---
 
 <!doctype html>
-<html lang="en" data-theme="daylight">
+<html lang="en" data-theme="newsprint">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#F6F5F0" />
+    <meta name="theme-color" content="#F4F1EA" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
@@ -106,8 +108,8 @@ const jsonLd = {
 
     <script is:inline>
       try {
-        var saved = localStorage.getItem('ht-dossier-theme');
-        if (saved === 'actinic' || saved === 'daylight') {
+        var saved = localStorage.getItem('ht-storyboard-theme');
+        if (saved === 'darkroom' || saved === 'newsprint') {
           document.documentElement.dataset.theme = saved;
         }
       } catch (_err) {}
@@ -116,7 +118,7 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to dossier content</a>
+    <a class="skip-link" href="#main-content">Skip to storyboard content</a>
     <slot />
   </body>
 </html>

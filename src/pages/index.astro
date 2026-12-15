@@ -1,47 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HudHeader from '../components/HudHeader.astro';
-import RimlessHero from '../components/RimlessHero.astro';
-import AppSandboxGrid from '../components/AppSandboxGrid.astro';
-import AquascapeLog from '../components/AquascapeLog.astro';
-import ContactSheet from '../components/ContactSheet.astro';
-import MarketingStudio from '../components/MarketingStudio.astro';
+import DirectorHud from '../components/DirectorHud.astro';
+import AnimaticHero from '../components/AnimaticHero.astro';
+import CampaignWalkway from '../components/CampaignWalkway.astro';
+import GrowthLabSandbox from '../components/GrowthLabSandbox.astro';
+import VoiceAndCraftRail from '../components/VoiceAndCraftRail.astro';
 import BriefDrawer from '../components/BriefDrawer.astro';
-import { PROFILE } from '../data/portfolio';
+import { IDENTITY } from '../data/portfolio';
 ---
 
 <BaseLayout>
-  <div id="top" class="dossier-shell">
-    <HudHeader />
+  <div id="top" class="stage-shell">
+    <DirectorHud />
 
-    <main id="main-content" class="dossier-main" tabindex="-1">
-      <RimlessHero />
-      <AppSandboxGrid />
-      <AquascapeLog />
-      <ContactSheet />
-      <MarketingStudio />
+    <main id="main-content" class="stage-main" tabindex="-1">
+      <AnimaticHero />
+      <CampaignWalkway />
+      <GrowthLabSandbox />
+      <VoiceAndCraftRail />
     </main>
 
-    <footer class="dossier-footer">
-      <div class="container dossier-footer__inner">
-        <div class="dossier-footer__links">
-          <button type="button" class="hud-btn hud-btn--primary" data-open-drawer>
-            Commission / Pitch Brief
+    <footer class="stage-footer">
+      <div class="container stage-footer__inner">
+        <div class="stage-footer__actions">
+          <button type="button" class="cmd-btn cmd-btn--signal" data-open-drawer>
+            [HIRE / BRIEF HUNTER]
           </button>
-          <a class="hud-btn" href={`mailto:${PROFILE.email}`}>
-            {PROFILE.email}
+          <a class="cmd-btn" href={`mailto:${IDENTITY.email}`}>
+            {IDENTITY.email}
           </a>
           <a
-            class="hud-btn"
-            href={PROFILE.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            IG {PROFILE.instagramHandle}
-          </a>
-          <a
-            class="hud-btn"
-            href={PROFILE.linkedinUrl}
+            class="cmd-btn"
+            href={IDENTITY.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -49,9 +39,9 @@ import { PROFILE } from '../data/portfolio';
           </a>
         </div>
 
-        <div class="dossier-footer__meta">
-          <span>{PROFILE.brand}</span>
-          <a class="hud-btn" href="#top">Top ↑</a>
+        <div class="stage-footer__colophon">
+          <span>{IDENTITY.name.toUpperCase()} // {IDENTITY.location.toUpperCase()}</span>
+          <a class="cmd-btn" href="#top">Top ↑</a>
         </div>
       </div>
     </footer>
@@ -60,29 +50,27 @@ import { PROFILE } from '../data/portfolio';
   <BriefDrawer />
 
   <script>
-    import { initAquascapeCanvas } from '../scripts/aquascapeCanvas';
-    import { initWorkspaceController } from '../scripts/workspaceController';
+    import { initStageController } from '../scripts/stageController';
 
-    initAquascapeCanvas('aquascape-canvas');
-    initWorkspaceController();
+    initStageController();
   </script>
 </BaseLayout>
 
 <style>
-  .dossier-footer {
-    border-top: 1px solid var(--border-strong);
+  .stage-footer {
+    border-top: 2px solid var(--border-strong);
     background-color: var(--surface);
     padding-block: clamp(1.5rem, 3.5vw, 2.5rem)
       calc(clamp(1.5rem, 3.5vw, 2.5rem) + var(--safe-bottom));
   }
 
-  .dossier-footer__inner {
+  .stage-footer__inner {
     display: grid;
     gap: var(--space-4);
   }
 
-  .dossier-footer__links,
-  .dossier-footer__meta {
+  .stage-footer__actions,
+  .stage-footer__colophon {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -90,7 +78,7 @@ import { PROFILE } from '../data/portfolio';
     gap: var(--space-2);
   }
 
-  .dossier-footer__meta {
+  .stage-footer__colophon {
     border-top: 1px solid var(--border);
     padding-top: var(--space-3);
     font-size: var(--text-xs);

@@ -1,11 +1,11 @@
 ---
-import { PROFILE } from '../data/portfolio';
+import { IDENTITY } from '../data/portfolio';
 ---
 
 <div
   class="drawer-root"
   data-brief-drawer
-  data-target-email={PROFILE.email}
+  data-target-email={IDENTITY.email}
   role="dialog"
   aria-modal="true"
   aria-labelledby="brief-drawer-title"
@@ -16,92 +16,92 @@ import { PROFILE } from '../data/portfolio';
   <aside class="drawer-panel">
     <div class="drawer-panel__head">
       <div>
-        <p class="section-kicker">COMMISSION // PITCH BRIEF</p>
-        <h2 id="brief-drawer-title" class="drawer-panel__title">Initiate a Collaboration</h2>
+        <p class="scene-kicker">HIRE / BRIEF HUNTER TAN</p>
+        <h2 id="brief-drawer-title" class="drawer-panel__title">Send a Role or Campaign Brief</h2>
       </div>
       <button
         type="button"
-        class="hud-btn"
+        class="cmd-btn"
         data-close-drawer
-        aria-label="Close pitch brief drawer"
+        aria-label="Close brief drawer"
       >
         × Close
       </button>
     </div>
 
     <p class="drawer-panel__intro">
-      Select your pillar scope below to generate a structured project brief ready to copy or launch directly into your email client.
+      Configure role or project parameters below to copy a formatted brief or open an email draft to {IDENTITY.email}.
     </p>
 
     <form class="brief-form" data-brief-form>
       <fieldset class="brief-fieldset">
-        <legend>Scope of Work</legend>
+        <legend>Mandate / Focus</legend>
         <div class="brief-checks">
           <label class="brief-check">
-            <input type="checkbox" name="scope" value="Web Utility / Frontend" checked />
-            <span>Web Utility / Frontend</span>
+            <input type="checkbox" name="scope" value="Full-Funnel B2C & B2B Marketing" checked />
+            <span>Full-Funnel B2C &amp; B2B Marketing</span>
           </label>
           <label class="brief-check">
-            <input type="checkbox" name="scope" value="B2B Marketing & KPI Sprint" />
-            <span>B2B Marketing &amp; KPI</span>
+            <input type="checkbox" name="scope" value="Commercial BD / Finance Ops" />
+            <span>Commercial BD / Finance Ops</span>
           </label>
           <label class="brief-check">
-            <input type="checkbox" name="scope" value="Brand Crest / Design" />
-            <span>Brand Crest / Design</span>
+            <input type="checkbox" name="scope" value="Vertical Video & Social Launch" />
+            <span>Vertical Video &amp; Social Launch</span>
           </label>
           <label class="brief-check">
-            <input type="checkbox" name="scope" value="Aquascape / Visual Shoot" />
-            <span>Aquascape / Photo-Video</span>
+            <input type="checkbox" name="scope" value="Emblem Design & Creative Tech" />
+            <span>Emblem Design &amp; Creative Tech</span>
           </label>
         </div>
       </fieldset>
 
       <label class="brief-field">
-        <span>Target Timeline</span>
+        <span>Engagement Window</span>
         <select name="timeline" class="brief-input">
-          <option value="Immediate (Next 2 Weeks)">Immediate (Next 2 Weeks)</option>
-          <option value="This Month">This Month</option>
-          <option value="Internship / Full-Time Role">Internship / Full-Time Role</option>
-          <option value="Exploratory">Exploratory</option>
+          <option value="Full-Time / Graduate Role">Full-Time / Graduate Role</option>
+          <option value="Internship / Part-Time">Internship / Part-Time</option>
+          <option value="Campaign Sprint (4–8 Weeks)">Campaign Sprint (4–8 Weeks)</option>
+          <option value="Coffee Chat / Intro">Coffee Chat / Intro</option>
         </select>
       </label>
 
       <label class="brief-field">
-        <span>Your Name / Company</span>
+        <span>Your Name / Team</span>
         <input
           type="text"
           name="sender"
-          placeholder="Alex Lim — Acme Labs"
+          placeholder="Hiring Lead — Brand / Growth Team"
           class="brief-input"
         />
       </label>
 
       <label class="brief-field">
-        <span>Objectives or Deliverable Notes</span>
+        <span>Brief Notes</span>
         <textarea
           name="notes"
           rows="4"
-          placeholder="Outline target outcome, funnel stage, or brief parameters..."
+          placeholder="Share role scope, funnel KPIs, or campaign timeline..."
           class="brief-input brief-textarea"
         ></textarea>
       </label>
     </form>
 
     <div class="drawer-panel__actions">
-      <button type="button" class="hud-btn hud-btn--primary" data-brief-copy>
+      <button type="button" class="cmd-btn cmd-btn--signal" data-brief-copy>
         Copy Formatted Brief
       </button>
       <a
-        href={`mailto:${PROFILE.email}`}
-        class="hud-btn hud-btn--accent"
+        href={`mailto:${IDENTITY.email}`}
+        class="cmd-btn cmd-btn--ink"
         data-brief-mailto
       >
-        Open Email Draft ↗
+        Email {IDENTITY.email} ↗
       </a>
     </div>
 
     <p class="drawer-status" role="status" aria-live="polite" data-brief-status>
-      Direct contact: {PROFILE.email}
+      LinkedIn: {IDENTITY.linkedinLabel}
     </p>
   </aside>
 </div>
@@ -123,11 +123,11 @@ import { PROFILE } from '../data/portfolio';
 
   .drawer-panel {
     position: relative;
-    width: min(100%, 440px);
+    width: min(100%, 450px);
     height: 100dvh;
     overflow-y: auto;
     background-color: var(--bg);
-    border-left: 1px solid var(--border-strong);
+    border-left: 2px solid var(--border-strong);
     padding: max(var(--space-4), var(--safe-top))
       max(var(--space-4), var(--safe-right))
       max(var(--space-5), var(--safe-bottom))
@@ -172,12 +172,12 @@ import { PROFILE } from '../data/portfolio';
     font-weight: 700;
     text-transform: uppercase;
     padding-inline: var(--space-1);
-    color: var(--muted);
+    color: var(--signal-text);
   }
 
   .brief-checks {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-1);
   }
 
   .brief-check {
@@ -192,7 +192,7 @@ import { PROFILE } from '../data/portfolio';
   .brief-check input {
     width: 18px;
     height: 18px;
-    accent-color: var(--accent-botanical);
+    accent-color: var(--signal);
   }
 
   .brief-field {
@@ -215,19 +215,18 @@ import { PROFILE } from '../data/portfolio';
   }
 
   .brief-textarea {
-    min-height: 96px;
+    min-height: 92px;
     resize: vertical;
   }
 
   .drawer-panel__actions {
     display: grid;
-    grid-template-columns: 1fr;
     gap: var(--space-2);
   }
 
   .drawer-status {
     font-size: var(--text-xs);
-    color: var(--accent-botanical);
+    color: var(--signal-text);
     font-weight: 700;
   }
 </style>
