@@ -1,0 +1,326 @@
+---
+import { FIELD_FRAMES, STORYBOARD_CUTS } from '../data/portfolio';
+---
+
+<section
+  id="sec-lens"
+  class="section"
+  data-pillar-section="lens"
+  aria-labelledby="lens-heading"
+>
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="section-kicker">PILLAR 03 // PHOTO &amp; VIDEOGRAPHY</p>
+        <h2 id="lens-heading" class="section-title">Darkroom Contact Sheet &amp; Animatics</h2>
+      </div>
+      <button
+        type="button"
+        class="hud-btn hud-btn--accent"
+        data-develop-all
+        aria-pressed="false"
+      >
+        Develop Full Sheet
+      </button>
+    </div>
+
+    <div class="grid-shell">
+      <div class="fluid-grid crease-safe-grid">
+        {
+          FIELD_FRAMES.map((frame) => (
+            <article class="contact-card gpu-lift" data-contact-card>
+              <div class="contact-card__sprockets" aria-hidden="true">
+                <span>■</span>
+                <span>{frame.roll}</span>
+                <span>{frame.discipline.toUpperCase()}</span>
+                <span>■</span>
+              </div>
+
+              <div class="contact-plate">
+                <img
+                  class="contact-plate__bw"
+                  src={frame.bwPlate}
+                  alt={`${frame.title} monochrome silver-gelatin proof`}
+                  width="400"
+                  height="280"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="contact-plate__color gpu-fade"
+                  src={frame.colorPlate}
+                  alt={`${frame.title} developed color film print`}
+                  width="400"
+                  height="280"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="contact-card__meta">
+                <div>
+                  <h3 class="contact-card__title">{frame.title}</h3>
+                  <p class="contact-card__exif">
+                    {frame.focal} · {frame.aperture} · {frame.shutter} · ISO {frame.iso}
+                  </p>
+                </div>
+                <span class="contact-card__badge" data-develop-badge>B&amp;W PROOF</span>
+              </div>
+
+              <p class="contact-card__caption">{frame.caption}</p>
+
+              <div class="contact-card__foot">
+                <span class="contact-card__loc">{frame.location}</span>
+                <button
+                  type="button"
+                  class="hud-btn"
+                  data-develop-toggle
+                  aria-pressed="false"
+                >
+                  Develop Color
+                </button>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="storyboard-box" aria-label="Animatic storyboard cuts">
+      <div class="storyboard-box__head">
+        <div>
+          <p class="section-kicker">ANIMATIC REEL // 3-CUT SEQUENCE</p>
+          <h3 class="storyboard-box__title">Editorial Pacing &amp; Match-Cut Storyboard</h3>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Select storyboard cut">
+          {
+            STORYBOARD_CUTS.map((cut, index) => (
+              <button
+                type="button"
+                class="hud-btn"
+                data-cut-tab={cut.id}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                {cut.cut}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      {
+        STORYBOARD_CUTS.map((cut, index) => (
+          <div
+            class="storyboard-panel two-pane-grid"
+            data-cut-panel={cut.id}
+            hidden={index !== 0}
+          >
+            <div class="storyboard-panel__frame">
+              <img
+                src={cut.frameSvg}
+                alt={`${cut.cut} — ${cut.title}`}
+                width="480"
+                height="270"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="storyboard-panel__specs">
+              <h4 class="storyboard-panel__heading">{cut.title}</h4>
+              <dl class="storyboard-dl">
+                <div>
+                  <dt>Timecode</dt>
+                  <dd>{cut.timecode}</dd>
+                </div>
+                <div>
+                  <dt>Optics</dt>
+                  <dd>{cut.lens}</dd>
+                </div>
+                <div>
+                  <dt>Camera Motion</dt>
+                  <dd>{cut.movement}</dd>
+                </div>
+                <div>
+                  <dt>Audio Cue</dt>
+                  <dd>{cut.audioCue}</dd>
+                </div>
+              </dl>
+              <p class="storyboard-panel__note">{cut.note}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: clamp(0.75rem, 1.8vw, 1rem);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+  }
+
+  .contact-card__sprockets {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: var(--space-1);
+  }
+
+  .contact-plate {
+    position: relative;
+    aspect-ratio: 10 / 7;
+    background-color: #141413;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .contact-plate__bw,
+  .contact-plate__color {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .contact-plate__color {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .contact-card.is-developed .contact-plate__color {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .contact-card:hover .contact-plate__color {
+      opacity: 1;
+    }
+  }
+
+  .contact-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .contact-card__title {
+    font-size: var(--text-base);
+    font-weight: 700;
+  }
+
+  .contact-card__exif {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .contact-card__badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--accent-amber);
+  }
+
+  .contact-card__caption {
+    font-size: var(--text-xs);
+    color: var(--muted);
+    margin-bottom: auto;
+  }
+
+  .contact-card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-2);
+  }
+
+  .contact-card__loc {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .storyboard-box {
+    margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
+    padding: clamp(0.875rem, 2.5vw, 1.5rem);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    display: grid;
+    gap: var(--space-4);
+    container-type: inline-size;
+  }
+
+  .storyboard-box__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--space-3);
+  }
+
+  .storyboard-box__title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+
+  .storyboard-panel__frame {
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--border-strong);
+    background-color: #141413;
+    overflow: hidden;
+  }
+
+  .storyboard-panel__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .storyboard-panel__specs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    justify-content: center;
+  }
+
+  .storyboard-panel__heading {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--accent-botanical);
+  }
+
+  .storyboard-dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+  }
+
+  .storyboard-dl dt {
+    color: var(--muted);
+    text-transform: uppercase;
+    font-size: 0.68rem;
+  }
+
+  .storyboard-dl dd {
+    font-weight: 700;
+  }
+
+  .storyboard-panel__note {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+</style>

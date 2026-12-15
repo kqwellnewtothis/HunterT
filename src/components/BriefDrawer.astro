@@ -1,0 +1,233 @@
+---
+import { PROFILE } from '../data/portfolio';
+---
+
+<div
+  class="drawer-root"
+  data-brief-drawer
+  data-target-email={PROFILE.email}
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="brief-drawer-title"
+  hidden
+>
+  <div class="drawer-backdrop" data-drawer-backdrop></div>
+
+  <aside class="drawer-panel">
+    <div class="drawer-panel__head">
+      <div>
+        <p class="section-kicker">COMMISSION // PITCH BRIEF</p>
+        <h2 id="brief-drawer-title" class="drawer-panel__title">Initiate a Collaboration</h2>
+      </div>
+      <button
+        type="button"
+        class="hud-btn"
+        data-close-drawer
+        aria-label="Close pitch brief drawer"
+      >
+        × Close
+      </button>
+    </div>
+
+    <p class="drawer-panel__intro">
+      Select your pillar scope below to generate a structured project brief ready to copy or launch directly into your email client.
+    </p>
+
+    <form class="brief-form" data-brief-form>
+      <fieldset class="brief-fieldset">
+        <legend>Scope of Work</legend>
+        <div class="brief-checks">
+          <label class="brief-check">
+            <input type="checkbox" name="scope" value="Web Utility / Frontend" checked />
+            <span>Web Utility / Frontend</span>
+          </label>
+          <label class="brief-check">
+            <input type="checkbox" name="scope" value="B2B Marketing & KPI Sprint" />
+            <span>B2B Marketing &amp; KPI</span>
+          </label>
+          <label class="brief-check">
+            <input type="checkbox" name="scope" value="Brand Crest / Design" />
+            <span>Brand Crest / Design</span>
+          </label>
+          <label class="brief-check">
+            <input type="checkbox" name="scope" value="Aquascape / Visual Shoot" />
+            <span>Aquascape / Photo-Video</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="brief-field">
+        <span>Target Timeline</span>
+        <select name="timeline" class="brief-input">
+          <option value="Immediate (Next 2 Weeks)">Immediate (Next 2 Weeks)</option>
+          <option value="This Month">This Month</option>
+          <option value="Internship / Full-Time Role">Internship / Full-Time Role</option>
+          <option value="Exploratory">Exploratory</option>
+        </select>
+      </label>
+
+      <label class="brief-field">
+        <span>Your Name / Company</span>
+        <input
+          type="text"
+          name="sender"
+          placeholder="Alex Lim — Acme Labs"
+          class="brief-input"
+        />
+      </label>
+
+      <label class="brief-field">
+        <span>Objectives or Deliverable Notes</span>
+        <textarea
+          name="notes"
+          rows="4"
+          placeholder="Outline target outcome, funnel stage, or brief parameters..."
+          class="brief-input brief-textarea"
+        ></textarea>
+      </label>
+    </form>
+
+    <div class="drawer-panel__actions">
+      <button type="button" class="hud-btn hud-btn--primary" data-brief-copy>
+        Copy Formatted Brief
+      </button>
+      <a
+        href={`mailto:${PROFILE.email}`}
+        class="hud-btn hud-btn--accent"
+        data-brief-mailto
+      >
+        Open Email Draft ↗
+      </a>
+    </div>
+
+    <p class="drawer-status" role="status" aria-live="polite" data-brief-status>
+      Direct contact: {PROFILE.email}
+    </p>
+  </aside>
+</div>
+
+<style>
+  .drawer-root {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-drawer);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .drawer-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: var(--backdrop);
+  }
+
+  .drawer-panel {
+    position: relative;
+    width: min(100%, 440px);
+    height: 100dvh;
+    overflow-y: auto;
+    background-color: var(--bg);
+    border-left: 1px solid var(--border-strong);
+    padding: max(var(--space-4), var(--safe-top))
+      max(var(--space-4), var(--safe-right))
+      max(var(--space-5), var(--safe-bottom))
+      max(var(--space-4), var(--safe-left));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .drawer-panel__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--space-3);
+  }
+
+  .drawer-panel__title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+
+  .drawer-panel__intro {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  .brief-form {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .brief-fieldset {
+    border: 1px solid var(--border-strong);
+    padding: var(--space-3);
+    margin: 0;
+  }
+
+  .brief-fieldset legend {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding-inline: var(--space-1);
+    color: var(--muted);
+  }
+
+  .brief-checks {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .brief-check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--touch-min);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  .brief-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-botanical);
+  }
+
+  .brief-field {
+    display: grid;
+    gap: var(--space-1);
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .brief-input {
+    min-height: var(--touch-min);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    text-transform: none;
+  }
+
+  .brief-textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+
+  .drawer-panel__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .drawer-status {
+    font-size: var(--text-xs);
+    color: var(--accent-botanical);
+    font-weight: 700;
+  }
+</style>

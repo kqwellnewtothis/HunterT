@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HudHeader from '../components/HudHeader.astro';
+import RimlessHero from '../components/RimlessHero.astro';
+import AppSandboxGrid from '../components/AppSandboxGrid.astro';
+import AquascapeLog from '../components/AquascapeLog.astro';
+import ContactSheet from '../components/ContactSheet.astro';
+import MarketingStudio from '../components/MarketingStudio.astro';
+import BriefDrawer from '../components/BriefDrawer.astro';
+import { PROFILE } from '../data/portfolio';
+---
+
+<BaseLayout>
+  <div id="top" class="dossier-shell">
+    <HudHeader />
+
+    <main id="main-content" class="dossier-main" tabindex="-1">
+      <RimlessHero />
+      <AppSandboxGrid />
+      <AquascapeLog />
+      <ContactSheet />
+      <MarketingStudio />
+    </main>
+
+    <footer class="dossier-footer">
+      <div class="container dossier-footer__inner">
+        <div class="dossier-footer__links">
+          <button type="button" class="hud-btn hud-btn--primary" data-open-drawer>
+            Commission / Pitch Brief
+          </button>
+          <a class="hud-btn" href={`mailto:${PROFILE.email}`}>
+            {PROFILE.email}
+          </a>
+          <a
+            class="hud-btn"
+            href={PROFILE.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            IG {PROFILE.instagramHandle}
+          </a>
+          <a
+            class="hud-btn"
+            href={PROFILE.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+
+        <div class="dossier-footer__meta">
+          <span>{PROFILE.brand}</span>
+          <a class="hud-btn" href="#top">Top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <BriefDrawer />
+
+  <script>
+    import { initAquascapeCanvas } from '../scripts/aquascapeCanvas';
+    import { initWorkspaceController } from '../scripts/workspaceController';
+
+    initAquascapeCanvas('aquascape-canvas');
+    initWorkspaceController();
+  </script>
+</BaseLayout>
+
+<style>
+  .dossier-footer {
+    border-top: 1px solid var(--border-strong);
+    background-color: var(--surface);
+    padding-block: clamp(1.5rem, 3.5vw, 2.5rem)
+      calc(clamp(1.5rem, 3.5vw, 2.5rem) + var(--safe-bottom));
+  }
+
+  .dossier-footer__inner {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .dossier-footer__links,
+  .dossier-footer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .dossier-footer__meta {
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+</style>

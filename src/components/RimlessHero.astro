@@ -1,0 +1,228 @@
+---
+import { PROFILE } from '../data/portfolio';
+---
+
+<section class="section section--hero" aria-labelledby="hero-heading">
+  <div class="container">
+    <div class="hero-stage">
+      <div class="hero-tank" aria-label="Interactive rimless aquascape water tank canvas">
+        <svg
+          class="hero-tank__flora"
+          viewBox="0 0 960 360"
+          preserveAspectRatio="xMidYMax slice"
+          aria-hidden="true"
+        >
+          <path
+            d="M40 356 L160 220 L256 290 L310 356 Z"
+            fill="currentColor"
+            class="flora-rock flora-rock--rear"
+          />
+          <path
+            d="M590 356 L700 185 L815 270 L890 356 Z"
+            fill="currentColor"
+            class="flora-rock flora-rock--main"
+          />
+          <path
+            d="M120 356 C130 286, 118 228, 152 174 M142 356 C158 296, 174 246, 172 192 M665 356 C662 292, 646 244, 672 198 M768 356 C782 288, 804 240, 800 184"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            class="flora-stems"
+          />
+          <path
+            d="M0 330 Q210 302 440 326 T960 318 L960 360 L0 360 Z"
+            fill="currentColor"
+            class="flora-carpet"
+          />
+        </svg>
+
+        <canvas
+          id="aquascape-canvas"
+          class="hero-tank__canvas"
+          aria-label="Interactive water surface ripple and rising CO2 micro-bubbles"
+        ></canvas>
+
+        <div class="hero-hud" aria-hidden="true">
+          <div class="hero-hud__corner hero-hud__corner--tl">
+            <span>DOSSIER 00 // RIMLESS STUDIO</span>
+          </div>
+          <div class="hero-hud__corner hero-hud__corner--tr">
+            <span>f/2.0 · 24.5°C · CO₂ 2.0 BPS</span>
+          </div>
+          <div class="hero-hud__corner hero-hud__corner--bl">
+            <span>TAP WATER TO RIPPLE · KEYS [1–5] [T]</span>
+          </div>
+          <div class="hero-hud__corner hero-hud__corner--br">
+            <span>CANVAS: <strong data-canvas-telemetry>IDLE 12FPS</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="hero-meta">{PROFILE.education} · {PROFILE.location}</p>
+        <h1 id="hero-heading" class="hero-title">{PROFILE.headline}</h1>
+        <p class="hero-thesis">{PROFILE.thesis}</p>
+
+        <ul class="hero-creds" aria-label="Professional and squadron credentials">
+          {PROFILE.credentials.map((cred) => <li>{cred}</li>)}
+        </ul>
+
+        <div class="hero-toc" aria-label="Dossier index">
+          <p class="section-kicker">INDEX // TABLE OF CONTENTS</p>
+          <ol class="toc-list">
+            {
+              PROFILE.toc.map((entry) => (
+                <li>
+                  <a
+                    class="toc-link"
+                    href={entry.href}
+                    data-toc-pillar={entry.pillar}
+                  >
+                    <span class="toc-code">{entry.code}</span>
+                    <span class="toc-title">{entry.label}</span>
+                    <span class="toc-dots" aria-hidden="true"></span>
+                    <span class="toc-note">{entry.note}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-stage {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .hero-tank {
+    position: relative;
+    height: clamp(180px, 28svh, 290px);
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    overflow: hidden;
+  }
+
+  .hero-tank__flora {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .flora-rock--rear {
+    color: var(--border-strong);
+    opacity: 0.45;
+  }
+
+  .flora-rock--main {
+    color: var(--muted);
+    opacity: 0.34;
+  }
+
+  .flora-stems {
+    color: var(--accent-botanical);
+    opacity: 0.55;
+  }
+
+  .flora-carpet {
+    color: var(--accent-botanical);
+    opacity: 0.22;
+  }
+
+  .hero-tank__canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    cursor: crosshair;
+  }
+
+  .hero-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    padding: clamp(0.5rem, 1.5vw, 0.9rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hero-hud__corner {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .hero-hud__corner strong {
+    color: var(--accent-botanical);
+  }
+
+  @media (min-width: 560px) {
+    .hero-hud {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      align-content: space-between;
+    }
+
+    .hero-hud__corner--tr,
+    .hero-hud__corner--br {
+      text-align: right;
+    }
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .hero-meta {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-amber);
+  }
+
+  .hero-title {
+    font-size: var(--text-hero);
+    line-height: var(--leading-tight);
+    font-weight: 700;
+    max-width: 24ch;
+  }
+
+  .hero-thesis {
+    color: var(--muted);
+  }
+
+  .hero-creds {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--ink);
+  }
+
+  .hero-creds li {
+    padding: var(--space-1) var(--space-2);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .hero-toc {
+    margin-top: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: var(--space-2);
+  }
+</style>

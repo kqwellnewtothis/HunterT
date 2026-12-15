@@ -1,0 +1,383 @@
+---
+import { EMBLEM_LOGOS, INK_ARTWORKS, MARKETING_CAMPAIGNS } from '../data/portfolio';
+---
+
+<section
+  id="sec-design"
+  class="section"
+  data-pillar-section="design"
+  aria-labelledby="design-heading"
+>
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="section-kicker">PILLAR 04 // DESIGN &amp; DIGITAL MARKETING</p>
+        <h2 id="design-heading" class="section-title">Campaign Teardowns, Crests &amp; Ink Art</h2>
+      </div>
+
+      <div class="pill-group" role="group" aria-label="Studio display mode">
+        <button
+          type="button"
+          class="hud-btn"
+          data-studio-mode-btn="creative"
+          aria-pressed="true"
+        >
+          Creative View
+        </button>
+        <button
+          type="button"
+          class="hud-btn hud-btn--accent"
+          data-studio-mode-btn="strategy"
+          aria-pressed="false"
+        >
+          Strategy &amp; KPI View
+        </button>
+      </div>
+    </div>
+
+    <div class="grid-shell">
+      <div class="fluid-grid crease-safe-grid">
+        {
+          MARKETING_CAMPAIGNS.map((camp) => (
+            <article
+              class="campaign-card"
+              data-campaign-card
+              data-campaign-mode="creative"
+            >
+              <div class="campaign-card__head">
+                <span class="campaign-card__code">{camp.code}</span>
+                <span class="campaign-card__client">{camp.client}</span>
+              </div>
+
+              <h3 class="campaign-card__title">{camp.title}</h3>
+              <p class="campaign-card__format">{camp.format}</p>
+
+              <div class="campaign-panel" data-view-panel="creative">
+                <div class="campaign-visual">
+                  <img
+                    src={camp.creative.visualSvg}
+                    alt={`${camp.title} vertical social creative layout`}
+                    width="270"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <p class="campaign-hook">{camp.creative.copyHook}</p>
+                <p class="campaign-detail">
+                  <strong>Art Direction:</strong> {camp.creative.artDirection}
+                </p>
+                <p class="campaign-detail">
+                  <strong>Deliverable:</strong> {camp.creative.deliverable}
+                </p>
+              </div>
+
+              <div class="campaign-panel campaign-panel--strategy" data-view-panel="strategy" hidden>
+                <dl class="kpi-list">
+                  <div>
+                    <dt>Hook</dt>
+                    <dd>{camp.strategy.hook}</dd>
+                  </div>
+                  <div>
+                    <dt>Target Persona</dt>
+                    <dd>{camp.strategy.persona}</dd>
+                  </div>
+                  <div>
+                    <dt>Funnel Stage</dt>
+                    <dd>{camp.strategy.funnelStage}</dd>
+                  </div>
+                  <div>
+                    <dt>Conversion Lift</dt>
+                    <dd class="kpi-lift">{camp.strategy.conversionLift}</dd>
+                  </div>
+                  <div>
+                    <dt>Channel Stack</dt>
+                    <dd>{camp.strategy.channel}</dd>
+                  </div>
+                </dl>
+                <p class="campaign-detail">{camp.strategy.kpiSummary}</p>
+              </div>
+
+              <button
+                type="button"
+                class="hud-btn campaign-card__toggle"
+                data-campaign-toggle
+                aria-pressed="false"
+              >
+                Switch: Strategy &amp; KPI
+              </button>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <div class="sub-block__head">
+        <h3 class="sub-block__title">Squadron Crests &amp; Production Emblems</h3>
+        <span class="section-meta">RSAF FLIGHT SUIT PATCHES &amp; DIE-STRUCK COINS</span>
+      </div>
+      <div class="grid-shell">
+        <div class="fluid-grid crease-safe-grid">
+          {
+            EMBLEM_LOGOS.map((logo) => (
+              <article class="emblem-card gpu-lift">
+                <div class="emblem-card__head">
+                  <span>{logo.code}</span>
+                  <span>{logo.medium}</span>
+                </div>
+                <div class="emblem-card__plate">
+                  <img
+                    src={logo.svgUri}
+                    alt={`${logo.title} vector crest`}
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <h4 class="emblem-card__title">{logo.title}</h4>
+                <p class="emblem-card__spec">{logo.productionSpec}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <div class="sub-block__head">
+        <h3 class="sub-block__title">Fine-Line Monochrome Ink Plates</h3>
+        <span class="section-meta">SVG STROKE-DASHOFFSET ARCHIVE</span>
+      </div>
+      <div class="grid-shell">
+        <div class="fluid-grid crease-safe-grid">
+          {
+            INK_ARTWORKS.map((art) => (
+              <article class="ink-card gpu-lift">
+                <div class="ink-card__head">
+                  <span>{art.code}</span>
+                  <span>{art.dimensions}</span>
+                </div>
+                <div class="ink-card__frame">
+                  <svg
+                    class="ink-svg"
+                    data-ink-svg
+                    viewBox="0 0 320 400"
+                    role="img"
+                    aria-label={`${art.code} ${art.title}`}
+                  >
+                    <rect
+                      x="12"
+                      y="12"
+                      width="296"
+                      height="376"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1"
+                      opacity="0.25"
+                    />
+                    {art.paths.map((segment) => (
+                      <path
+                        d={segment.d}
+                        fill="none"
+                        stroke={segment.accent ? 'var(--accent-botanical)' : 'currentColor'}
+                        stroke-width={segment.strokeWidth}
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="ink-path"
+                      />
+                    ))}
+                  </svg>
+                </div>
+                <h4 class="ink-card__title">{art.title}</h4>
+                <p class="ink-card__medium">{art.medium}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .campaign-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: clamp(0.875rem, 2vw, 1.25rem);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+  }
+
+  .campaign-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: 0.72rem;
+  }
+
+  .campaign-card__code {
+    font-weight: 700;
+    color: var(--accent-amber);
+  }
+
+  .campaign-card__client {
+    color: var(--muted);
+  }
+
+  .campaign-card__title {
+    font-size: var(--text-lg);
+    line-height: var(--leading-tight);
+  }
+
+  .campaign-card__format {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  .campaign-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+  }
+
+  .campaign-visual {
+    aspect-ratio: 3 / 4;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .campaign-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .campaign-hook {
+    font-size: var(--text-sm);
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  .campaign-detail {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  .campaign-detail strong {
+    color: var(--ink);
+  }
+
+  .campaign-panel--strategy {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    padding: var(--space-3);
+    justify-content: space-between;
+  }
+
+  .kpi-list {
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+  }
+
+  .kpi-list dt {
+    color: var(--muted);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+  }
+
+  .kpi-list dd {
+    font-weight: 700;
+  }
+
+  .kpi-lift {
+    color: var(--accent-botanical);
+  }
+
+  .campaign-card__toggle {
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .sub-block {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: clamp(1.25rem, 3vw, 2rem);
+    border-top: 1px solid var(--border);
+  }
+
+  .sub-block__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .sub-block__title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+
+  .emblem-card,
+  .ink-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+  }
+
+  .emblem-card__head,
+  .ink-card__head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .emblem-card__plate {
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    overflow: hidden;
+  }
+
+  .emblem-card__plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .emblem-card__title,
+  .ink-card__title {
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .emblem-card__spec,
+  .ink-card__medium {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  .ink-card__frame {
+    aspect-ratio: 4 / 5;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+
+  .ink-svg {
+    width: 100%;
+    height: 100%;
+  }
+</style>

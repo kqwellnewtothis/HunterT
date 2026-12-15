@@ -1,33 +1,33 @@
 /* ==========================================================================
-   Design Tokens — Film Contact Sheet Aesthetic
+   Tokens & Core Design System — Rimless Studio & Field Dossier
    ========================================================================== */
 
 :root {
-  /* Palette */
-  --bg: #F8F7F4;
-  --surface: #F1EFE9;
-  --surface-elevated: #FDFCFA;
+  color-scheme: light;
+  --bg: #F6F5F0;
+  --surface: #EDEBE3;
+  --surface-elevated: #FAF9F6;
   --ink: #141413;
-  --muted: #666560;
-  --border: #E2E0D8;
-  --border-strong: #C9C6BC;
-  --accent: #2D4A3E;
-  --accent-ink: #F8F7F4;
-  --backdrop: rgba(20, 20, 19, 0.88);
+  --muted: #5C5B55;
+  --border: #DCD9CE;
+  --border-strong: #B9B5A8;
+  --accent-botanical: #2B4C3F;
+  --accent-amber: #9E5A1A;
+  --accent-ink: #F6F5F0;
+  --backdrop: rgba(20, 20, 19, 0.72);
 
-  /* Typography */
   --font-mono: 'Courier Prime', ui-monospace, 'Courier New', Courier, monospace;
-  --text-xs: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
-  --text-sm: clamp(0.84rem, 0.8rem + 0.18vw, 0.92rem);
-  --text-base: clamp(0.95rem, 0.91rem + 0.22vw, 1.05rem);
-  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
-  --text-xl: clamp(1.35rem, 1.2rem + 0.75vw, 1.8rem);
-  --text-hero: clamp(2rem, 1.45rem + 2.6vw, 3.35rem);
-  --measure: 60ch;
-  --leading: 1.6;
-  --leading-tight: 1.2;
+  --text-xs: clamp(0.72rem, 0.69rem + 0.14vw, 0.8125rem);
+  --text-sm: clamp(0.82rem, 0.78rem + 0.18vw, 0.92rem);
+  --text-base: clamp(0.93rem, 0.89rem + 0.2vw, 1.03rem);
+  --text-lg: clamp(1.08rem, 1.01rem + 0.35vw, 1.3rem);
+  --text-xl: clamp(1.3rem, 1.15rem + 0.7vw, 1.75rem);
+  --text-hero: clamp(1.65rem, 1.25rem + 2.2vw, 3.1rem);
 
-  /* Spacing & Layout */
+  --measure: 62ch;
+  --leading: 1.6;
+  --leading-tight: 1.18;
+
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -35,20 +35,259 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
-  --space-8: 4.5rem;
 
-  --container-max: 1120px;
+  --container-max: 1240px;
   --touch-min: 44px;
   --radius: 2px;
 
-  /* Safe-area insets (viewport-fit=cover) */
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
 
-  /* Layering */
   --z-header: 20;
-  --z-toast: 40;
-  --z-lightbox: 50;
+  --z-drawer: 50;
+}
+
+[data-theme='actinic'] {
+  color-scheme: dark;
+  --bg: #0E1312;
+  --surface: #151C1A;
+  --surface-elevated: #1A2321;
+  --ink: #EAE8E1;
+  --muted: #9BA39D;
+  --border: #273330;
+  --border-strong: #3E4F4A;
+  --accent-botanical: #68B899;
+  --accent-amber: #E5A04C;
+  --accent-ink: #0E1312;
+  --backdrop: rgba(8, 11, 10, 0.82);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  line-height: var(--leading);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.has-drawer-open {
+  overflow: hidden;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+p,
+li {
+  max-width: var(--measure);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-botanical);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: max(var(--space-3), var(--safe-left));
+  z-index: calc(var(--z-drawer) + 10);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--accent-botanical);
+  text-decoration: none;
+  font-size: var(--text-xs);
+}
+
+.skip-link:focus {
+  top: max(var(--space-2), var(--safe-top));
+}
+
+/* Dotted Editorial Table of Contents
+   ========================================================================== */
+.toc-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.toc-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: var(--space-1) 0;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+
+.toc-code {
+  font-weight: 700;
+  color: var(--accent-amber);
+  font-size: var(--text-xs);
+}
+
+.toc-title {
+  font-weight: 700;
+}
+
+.toc-dots {
+  flex: 1 1 2rem;
+  min-width: 1.5rem;
+  border-bottom: 1px dotted var(--border-strong);
+  transform: translateY(-0.22em);
+}
+
+.toc-note {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .toc-link:hover .toc-title {
+    color: var(--accent-botanical);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* Strictly GPU-Composited Transitions (transform, opacity, stroke-dashoffset)
+   ========================================================================== */
+.ink-path {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  transition: stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ink-svg.is-drawn .ink-path {
+  stroke-dashoffset: 0;
+}
+
+.gpu-fade {
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gpu-lift {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .gpu-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.gpu-lift:active {
+  transform: scale(0.99);
+}
+
+.drawer-backdrop {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.drawer-root.is-open .drawer-backdrop {
+  opacity: 1;
+}
+
+.drawer-panel {
+  opacity: 0;
+  transform: translateX(18px);
+  transition:
+    opacity 0.22s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer-root.is-open .drawer-panel {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ink-path,
+  .gpu-fade,
+  .gpu-lift,
+  .drawer-backdrop,
+  .drawer-panel {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .ink-path {
+    stroke-dashoffset: 0 !important;
+  }
 }

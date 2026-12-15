@@ -1,0 +1,270 @@
+---
+import { APPS } from '../data/portfolio';
+---
+
+<section
+  id="sec-apps"
+  class="section"
+  data-pillar-section="apps"
+  aria-labelledby="apps-heading"
+>
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="section-kicker">PILLAR 01 // FUNCTIONAL APPS</p>
+        <h2 id="apps-heading" class="section-title">Modular Utilities &amp; Live State</h2>
+      </div>
+      <span class="section-meta">ZERO-DEPENDENCY TYPESCRIPT · LOW MEMORY</span>
+    </div>
+
+    <div class="sandbox-panel" aria-label="Interactive Rimless EI Dosing Calculator">
+      <div class="sandbox-panel__head">
+        <div>
+          <span class="section-kicker">LIVE UTILITY // SANDBOX 01</span>
+          <h3 class="sandbox-panel__title">Rimless EI Dosing Workbench</h3>
+        </div>
+        <button type="button" class="hud-btn" data-ei-copy>
+          Copy Dosing Spec
+        </button>
+      </div>
+
+      <div class="sandbox-controls">
+        <label class="ei-field">
+          <span class="ei-field__label">Net Tank Volume (L)</span>
+          <input
+            type="number"
+            min="5"
+            max="1000"
+            value="64"
+            class="ei-input"
+            data-ei-liters
+          />
+        </label>
+
+        <div class="ei-field">
+          <span class="ei-field__label">Quick Tank Presets</span>
+          <div class="pill-group" role="group" aria-label="Tank volume presets">
+            <button type="button" class="hud-btn" data-ei-preset="24">24L (45F)</button>
+            <button type="button" class="hud-btn" data-ei-preset="64">64L (60P)</button>
+            <button type="button" class="hud-btn" data-ei-preset="182">182L (90P)</button>
+          </div>
+        </div>
+
+        <div class="ei-field">
+          <span class="ei-field__label">Lighting &amp; CO₂ Regime</span>
+          <div class="pill-group" role="group" aria-label="CO2 and PAR regime">
+            <button
+              type="button"
+              class="hud-btn hud-btn--accent"
+              data-ei-tier="low"
+              aria-pressed="false"
+            >
+              Low PAR
+            </button>
+            <button
+              type="button"
+              class="hud-btn hud-btn--accent"
+              data-ei-tier="high"
+              aria-pressed="true"
+            >
+              High CO₂
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <dl class="sandbox-outputs">
+        <div class="sandbox-stat">
+          <dt>KNO₃ (Nitrate)</dt>
+          <dd data-ei-out="kno3">1.24g · 3x/wk</dd>
+        </div>
+        <div class="sandbox-stat">
+          <dt>KH₂PO₄ (Phosphate)</dt>
+          <dd data-ei-out="kh2po4">0.30g · 3x/wk</dd>
+        </div>
+        <div class="sandbox-stat">
+          <dt>CSM+B Micros</dt>
+          <dd data-ei-out="micros">0.34g · 3x/wk</dd>
+        </div>
+        <div class="sandbox-stat">
+          <dt>Water Change</dt>
+          <dd data-ei-out="wc">32L weekly</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="grid-shell">
+      <div class="fluid-grid crease-safe-grid">
+        {
+          APPS.map((app) => (
+            <article class="app-card gpu-lift">
+              <div class="app-card__top">
+                <span class="app-card__code">{app.code}</span>
+                <span class="app-card__status">{app.status}</span>
+              </div>
+              <h3 class="app-card__title">{app.title}</h3>
+              <p class="app-card__category">{app.category}</p>
+              <p class="app-card__summary">{app.summary}</p>
+              <p class="app-card__arch">{app.architecture}</p>
+              <ul class="app-card__stack" aria-label="Architecture stack">
+                {app.stack.map((tech) => <li>{tech}</li>)}
+              </ul>
+              <p class="app-card__metric">{app.metric}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sandbox-panel {
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    padding: clamp(0.875rem, 2.5vw, 1.5rem);
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .sandbox-panel__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--space-3);
+  }
+
+  .sandbox-panel__title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+
+  .sandbox-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    gap: var(--space-3);
+  }
+
+  .ei-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .ei-field__label {
+    font-size: var(--text-xs);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .ei-input {
+    min-height: var(--touch-min);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-weight: 700;
+    width: 100%;
+  }
+
+  .sandbox-outputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: var(--space-2);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-3);
+  }
+
+  .sandbox-stat {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .sandbox-stat dt {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .sandbox-stat dd {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent-botanical);
+    margin-top: var(--space-1);
+  }
+
+  .app-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: clamp(0.875rem, 2vw, 1.25rem);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+  }
+
+  .app-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: 0.72rem;
+  }
+
+  .app-card__code {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .app-card__status {
+    color: var(--accent-botanical);
+    font-weight: 700;
+  }
+
+  .app-card__title {
+    font-size: var(--text-lg);
+    line-height: var(--leading-tight);
+  }
+
+  .app-card__category {
+    font-size: var(--text-xs);
+    color: var(--accent-amber);
+  }
+
+  .app-card__summary,
+  .app-card__arch {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .app-card__stack {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+
+  .app-card__stack li {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.45rem;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+  }
+
+  .app-card__metric {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--ink);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-2);
+  }
+</style>
