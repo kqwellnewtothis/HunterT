@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hunter Tan monogram">
-  <rect width="64" height="64" fill="#121211"/>
-  <rect x="6" y="6" width="52" height="52" fill="none" stroke="#EAE5D9" stroke-width="1.5"/>
-  <rect x="46" y="10" width="8" height="8" fill="#D9381E"/>
-  <text x="30" y="42" text-anchor="middle" font-family="Courier,monospace" font-size="25" font-weight="700" fill="#F4F1EA" letter-spacing="1">HT</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Living Frames aperture emblem">
+  <rect width="64" height="64" fill="#080909"/>
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#7FA68E" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#EDEAE2" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="47" y="10" width="7" height="7" fill="#D48C46"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Courier,monospace" font-size="20" font-weight="700" fill="#EDEAE2" letter-spacing="1">HT</text>
 </svg>

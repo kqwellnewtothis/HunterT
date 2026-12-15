@@ -1,0 +1,211 @@
+<div
+  class="focus-drawer-shell"
+  data-focus-shell
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="focus-drawer-title"
+  hidden
+>
+  <div class="focus-backdrop" data-focus-backdrop></div>
+
+  <aside class="focus-drawer drawer-surface">
+    <div class="focus-drawer__head">
+      <div>
+        <p class="focus-af" data-focus-af>AF·01</p>
+        <p class="focus-disc" data-focus-discipline>CAMPAIGNS &amp; STRATEGY</p>
+      </div>
+      <button
+        type="button"
+        class="hud-btn"
+        data-focus-close
+        aria-label="Close chapter drawer"
+      >
+        × Close
+      </button>
+    </div>
+
+    <h2 id="focus-drawer-title" class="focus-title" data-focus-title>
+      Chapter Title
+    </h2>
+
+    <div class="pill-strip" role="group" aria-label="Chapter inspection mode">
+      <button
+        type="button"
+        class="hud-btn"
+        data-focus-mode-btn="visual"
+        aria-pressed="true"
+      >
+        Visual Frame
+      </button>
+      <button
+        type="button"
+        class="hud-btn hud-btn--botanical"
+        data-focus-mode-btn="notes"
+        aria-pressed="false"
+      >
+        Concept &amp; Process Notes
+      </button>
+    </div>
+
+    <div class="focus-panel" data-focus-panel="visual">
+      <div class="focus-media" data-focus-media-slot data-aspect="16:10"></div>
+      <p class="focus-caption" data-focus-caption></p>
+    </div>
+
+    <div class="focus-panel" data-focus-panel="notes" hidden>
+      <dl class="process-dl">
+        <div>
+          <dt>Creative Intent</dt>
+          <dd data-focus-note="intent"></dd>
+        </div>
+        <div>
+          <dt>Constraints &amp; Discipline</dt>
+          <dd data-focus-note="constraints"></dd>
+        </div>
+        <div>
+          <dt>Process &amp; Craft Method</dt>
+          <dd data-focus-note="method"></dd>
+        </div>
+        <div>
+          <dt>Modular Deliverables</dt>
+          <dd data-focus-note="deliverables"></dd>
+        </div>
+      </dl>
+    </div>
+
+    <dl class="specs-grid">
+      <div>
+        <dt>Format</dt>
+        <dd data-focus-spec="format"></dd>
+      </div>
+      <div>
+        <dt>Cadence</dt>
+        <dd data-focus-spec="cadence"></dd>
+      </div>
+      <div>
+        <dt>Sequence</dt>
+        <dd data-focus-spec="actLabel"></dd>
+      </div>
+      <div>
+        <dt>Archive Slot</dt>
+        <dd data-focus-spec="status"></dd>
+      </div>
+    </dl>
+
+    <div class="focus-drawer__nav">
+      <button type="button" class="hud-btn" data-focus-prev>
+        ← Prev AF
+      </button>
+      <button type="button" class="hud-btn hud-btn--amber" data-focus-next>
+        Next AF →
+      </button>
+    </div>
+  </aside>
+</div>
+
+<style>
+  .focus-drawer__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--space-3);
+  }
+
+  .focus-af {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--accent-amber);
+    letter-spacing: 0.08em;
+  }
+
+  .focus-disc {
+    font-size: 0.7rem;
+    color: var(--accent-botanical);
+    letter-spacing: 0.06em;
+  }
+
+  .focus-title {
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
+    font-weight: 700;
+  }
+
+  .focus-panel {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .focus-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: var(--surface);
+    overflow: hidden;
+  }
+
+  .focus-media[data-aspect='4:5'] {
+    aspect-ratio: 4 / 5;
+    max-height: 360px;
+  }
+
+  .focus-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .focus-caption {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  .process-dl {
+    display: grid;
+    gap: var(--space-3);
+    background-color: var(--surface);
+    border-left: 3px solid var(--accent-botanical);
+    padding: var(--space-3);
+  }
+
+  .process-dl dt {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent-amber);
+  }
+
+  .process-dl dd {
+    font-size: var(--text-xs);
+    color: var(--ink);
+    margin-top: 0.2rem;
+  }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-3);
+    font-size: 0.72rem;
+  }
+
+  .specs-grid dt {
+    color: var(--muted);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+  }
+
+  .specs-grid dd {
+    font-weight: 700;
+  }
+
+  .focus-drawer__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+</style>

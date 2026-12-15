@@ -1,87 +1,86 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DirectorHud from '../components/DirectorHud.astro';
-import AnimaticHero from '../components/AnimaticHero.astro';
-import CampaignWalkway from '../components/CampaignWalkway.astro';
-import GrowthLabSandbox from '../components/GrowthLabSandbox.astro';
-import VoiceAndCraftRail from '../components/VoiceAndCraftRail.astro';
-import BriefDrawer from '../components/BriefDrawer.astro';
-import { IDENTITY } from '../data/portfolio';
+import ViewfinderHud from '../components/ViewfinderHud.astro';
+import FocusDrawer from '../components/FocusDrawer.astro';
+import TimecodeScrubber from '../components/TimecodeScrubber.astro';
+import { ACTS, CHAPTERS, STUDIO_META } from '../data/studioArchive';
 ---
 
 <BaseLayout>
-  <div id="top" class="stage-shell">
-    <DirectorHud />
+  <div id="top" class="living-frames-app">
+    <ViewfinderHud />
 
-    <main id="main-content" class="stage-main" tabindex="-1">
-      <AnimaticHero />
-      <CampaignWalkway />
-      <GrowthLabSandbox />
-      <VoiceAndCraftRail />
-    </main>
+    <main class="stage-viewport" data-stage-viewport>
+      <canvas
+        id="living-canvas"
+        class="living-canvas"
+        aria-label="Interactive 3D particle morph stage: optical aperture, windswept bonsai, and submerged aquascape"
+      ></canvas>
 
-    <footer class="stage-footer">
-      <div class="container stage-footer__inner">
-        <div class="stage-footer__actions">
-          <button type="button" class="cmd-btn cmd-btn--signal" data-open-drawer>
-            [HIRE / BRIEF HUNTER]
-          </button>
-          <a class="cmd-btn" href={`mailto:${IDENTITY.email}`}>
-            {IDENTITY.email}
-          </a>
-          <a
-            class="cmd-btn"
-            href={IDENTITY.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn ↗
-          </a>
-        </div>
+      <div class="stage-vignette" aria-hidden="true"></div>
 
-        <div class="stage-footer__colophon">
-          <span>{IDENTITY.name.toUpperCase()} // {IDENTITY.location.toUpperCase()}</span>
-          <a class="cmd-btn" href="#top">Top ↑</a>
+      <div class="stage-title-layer" data-stage-title>
+        <p class="stage-title-layer__kicker">{STUDIO_META.location}</p>
+        <h1 class="stage-title-layer__heading">{STUDIO_META.title}</h1>
+        <p class="stage-title-layer__sub">{STUDIO_META.tagline}</p>
+      </div>
+
+      <div class="no-webgl-fallback" data-no-webgl hidden>
+        <div class="no-webgl-card">
+          <p class="stage-title-layer__kicker">OPTICAL FALLBACK // ARCHIVE MODE</p>
+          <p>{STUDIO_META.subtitle}</p>
+          <p class="stage-title-layer__sub">
+            Select any [AF] marker or open [≡ ARCHIVE INDEX] above to inspect all studio chapters.
+          </p>
         </div>
       </div>
-    </footer>
+
+      <div class="af-layer" aria-label="Interactive chapter autofocus reticles">
+        {
+          CHAPTERS.map((chapter) => (
+            <button
+              type="button"
+              class="af-reticle"
+              data-af-id={chapter.id}
+              aria-pressed="false"
+              aria-label={`Inspect ${chapter.afCode}: ${chapter.title}`}
+            >
+              <span class="af-reticle__bracket">[{chapter.afCode}]</span>
+              <span class="af-reticle__title">{chapter.title}</span>
+            </button>
+          ))
+        }
+      </div>
+    </main>
+
+    <div class="scroll-runway" aria-hidden="true"></div>
+
+    <section id="semantic-archive" class="sr-only" aria-label="Studio Archive Index for Assistive Readers">
+      <h2>{STUDIO_META.title}</h2>
+      <p>{STUDIO_META.tagline}</p>
+      <ol>
+        {ACTS.map((act) => <li>{act.code}: {act.subtitle}</li>)}
+      </ol>
+      <ul>
+        {
+          CHAPTERS.map((ch) => (
+            <li>
+              <h3>{ch.afCode} — {ch.title}</h3>
+              <p>{ch.visualFrame.caption}</p>
+              <p>{ch.processNotes.intent}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <FocusDrawer />
+    <TimecodeScrubber />
   </div>
 
-  <BriefDrawer />
-
   <script>
-    import { initStageController } from '../scripts/stageController';
+    import { initLivingFramesStudio } from '../scripts/livingFramesEngine';
 
-    initStageController();
+    initLivingFramesStudio();
   </script>
 </BaseLayout>
-
-<style>
-  .stage-footer {
-    border-top: 2px solid var(--border-strong);
-    background-color: var(--surface);
-    padding-block: clamp(1.5rem, 3.5vw, 2.5rem)
-      calc(clamp(1.5rem, 3.5vw, 2.5rem) + var(--safe-bottom));
-  }
-
-  .stage-footer__inner {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .stage-footer__actions,
-  .stage-footer__colophon {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-  }
-
-  .stage-footer__colophon {
-    border-top: 1px solid var(--border);
-    padding-top: var(--space-3);
-    font-size: var(--text-xs);
-    color: var(--muted);
-  }
-</style>
